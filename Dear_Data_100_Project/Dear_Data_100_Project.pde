@@ -1,18 +1,21 @@
 Health myHealth;
-Health Heart2;
-Heart Heart3;
+Heart[] Heart2;
+Health[] he;
+Table battle_data;
 PImage Jevil;
 PImage spamton;
 PImage back_Button;
 color heartColour;
 int PlayState = 0;
   void setup(){
-  size(600,600);
-  Jevil = loadImage("jevil2.png");
-  spamton = loadImage("Spamton.png");
+  size(700,700);
+  battle_data = loadTable("battle.csv","header");
+  Heart2 = new Heart[battle_data.getRowCount()];
+  Jevil = loadImage("jevil5.png");
+  spamton = loadImage("Spamton5.png");
   back_Button =  loadImage("Back Button.png");
   myHealth = new Health(100,100,25);
-  Heart3 = new Heart(50,2);
+  he = new Health[battle_data.getRowCount()];
   
 
 }
@@ -51,7 +54,8 @@ class Heart {
   for (int column = 0; column<10; column+=1){
     for (int rows = 0; rows<10; rows = rows +1){
     if (PixelMap[rows][column] == 1){
-     fill(heartColour);}
+     fill(heartColour);
+      noStroke();}
      else{
        fill(0);
          }
@@ -65,8 +69,8 @@ class Heart {
 class Health{
 int HPposX = 30;
 int HPposy = 40;
-int HealthVal = 40;
- Health(int HPposX,int HPposy, int HealthVal){
+float HealthVal = 40;
+ Health(int HPposX,int HPposy, float HealthVal){
     this.HPposX = HPposX;
     this.HPposy = HPposy;
     this.HealthVal = HealthVal;
@@ -100,24 +104,85 @@ if(mousePressed && mouseX>XPosImgS && mouseX<XPosImgS+150 && mouseY>YPosImgS && 
 
 }
 if (PlayState == 1){
-rect(2,3,400,300);
+int startX = 10;
+int startY = 20;
+
 image(back_Button,Xbutton,Ybutton,100,100);
 heartColour = color(255,0,0);
-Heart3.display();
+
+
+for (int i = 0; i<battle_data.getRowCount(); i++){
+int vel = 140;
+int check = battle_data.getRow(i).getInt("battle_id");
+
+
+
+
+if (check != 1){
+break;
+}
+int healthVal = battle_data.getRow(i).getInt("avg_hp");
+if (startX+130>600){
+startX = 10;
+startY += 70;
+
+}
+he[i] = new Health(startX+45,startY+22,healthVal);
+Heart2[i] = new Heart(startX,startY);
+he[i].display();
+Heart2[i].display();
+if (mouseX > startX - 10 && mouseX < startX + 40 && mouseY > startY && mouseY < startY + 60) {
+  fill(255, 255, 255);
+  rect(startX +10, 450, 260,200);}
+startX += vel;
+
+}
 if(mousePressed && mouseX>Xbutton && mouseX<Xbutton+100 && mouseY>Ybutton && mouseY<Ybutton+100){
 PlayState = 0;
+
 }
 
 }
 if (PlayState == 2){
-rect(2,3,400,300);
+
+
 heartColour = color(247,255,23);
-Heart3.display();
+int startX = 10;
+int startY= 20;
 image(back_Button,Xbutton,Ybutton,100,100);
+
+for (int i = 0; i<battle_data.getRowCount(); i++){
+
+int vel = 140;
+int check = battle_data.getRow(i).getInt("battle_id");
+
+if (check == 1){
+
+continue;
+
+}
+float hp = battle_data.getRow(i).getFloat("avg_hp");
+
+if (startX+130>600){
+startX = 10;
+startY += 70;
+
+}
+he[i] = new Health(startX+45,startY+22,hp);
+Heart2[i] = new Heart(startX,startY);
+he[i].display();
+Heart2[i].display();
+
+if (mouseX > startX - 10 && mouseX < startX + 40 && mouseY > startY && mouseY < startY + 60) {
+  fill(255, 255, 255);
+  rect(startX +10, 450, 260,200);
+}
+startX += vel;
+
+}
+}
+
 if(mousePressed && mouseX>Xbutton && mouseX<Xbutton+100 && mouseY>Ybutton && mouseY<Ybutton+100){
 PlayState = 0;
-}
-}
-
-
-}
+  } 
+ }
