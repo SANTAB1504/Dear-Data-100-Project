@@ -1,4 +1,5 @@
 Health myHealth;
+Ball balls;
 Heart[] Heart2;
 Health[] he;
 Table battle_data;
@@ -6,9 +7,13 @@ PImage Jevil;
 PImage spamton;
 PImage back_Button;
 color heartColour;
+int grazing;
+boolean isGraze;
 int PlayState = 0;
   void setup(){
   size(700,700);
+  textSize(20);
+  textAlign(LEFT);
   battle_data = loadTable("battle.csv","header");
   Heart2 = new Heart[battle_data.getRowCount()];
   Jevil = loadImage("jevil5.png");
@@ -16,83 +21,23 @@ int PlayState = 0;
   back_Button =  loadImage("Back Button.png");
   myHealth = new Health(100,100,25);
   he = new Health[battle_data.getRowCount()];
+  balls = new Ball(2,2);
   
 
 }
 void draw(){
 background(0,0,0);
 ScreenChange();
+screenChange_behavior();
 
 }
 
-
-
-class Heart { 
-  //Heart Pos
-  int Xpos = 0;
-  int Ypos = -10;
-  int[][] PixelMap= {
-    {0,0,0,0,0,0,0,0,0,0},
-    {0,0,0,0,0,0,0,0,0,0},
-    {0,0,0,0,0,0,0,0,0,0},
-    {0,0,0,0,0,0,0,0,0,0},
-    {0,0,0,1,1,0,1,1,0,0},
-    {0,0,1,1,1,1,1,1,1,0},
-    {0,0,1,1,1,1,1,1,1,0},
-    {0,0,0,1,1,1,1,1,0,0},
-    {0,0,0,0,1,1,1,0,0,0},
-    {0,0,0,0,0,1,0,0,0,0}
-    
-   
-     
-  };
-  Heart(int Xpos,int Ypos){
-  this.Xpos = Xpos;
-  this.Ypos = Ypos;
-  }
- void display(){
-  for (int column = 0; column<10; column+=1){
-    for (int rows = 0; rows<10; rows = rows +1){
-    if (PixelMap[rows][column] == 1){
-     fill(heartColour);
-      noStroke();}
-     else{
-       fill(0);
-         }
-    noStroke();
-    rect(Xpos+column*5,Ypos+rows*5,5,5);
-    }
-  
-   }
-  }
- }
-class Health{
-int HPposX = 30;
-int HPposy = 40;
-float HealthVal = 40;
- Health(int HPposX,int HPposy, float HealthVal){
-    this.HPposX = HPposX;
-    this.HPposy = HPposy;
-    this.HealthVal = HealthVal;
-}
-void display() {
-for (int square =0; square<100; square += 1){
-if(square< HealthVal){
-fill(0,255,0);}
-else{
-fill(255,0,0);
-    }
-rect(HPposX+square*1,HPposy,1,20);
-    }
-  }
-}
 void ScreenChange(){
 int XPosImgJ = 30;
 int YposImgJ = 200;
 int XPosImgS = 200;
 int YPosImgS = 200;
-int Xbutton = -15; 
-int Ybutton = height - 60;
+
 if (PlayState == 0){
 image(Jevil,XPosImgJ,YposImgJ,150,150);
 image(spamton,XPosImgS,YPosImgS,150,150);
@@ -103,7 +48,13 @@ if(mousePressed && mouseX>XPosImgS && mouseX<XPosImgS+150 && mouseY>YPosImgS && 
   
 
 }
-if (PlayState == 1){
+
+ }
+void screenChange_behavior()
+
+{int Xbutton = -15; 
+int Ybutton = height - 60;
+  if (PlayState == 1){
 int startX = 10;
 int startY = 20;
 
@@ -122,6 +73,11 @@ if (check != 1){
 break;
 }
 int healthVal = battle_data.getRow(i).getInt("avg_hp");
+int turn_Num = battle_data.getRow(i).getInt("turn");
+String kris_Turn = battle_data.getRow(i).getString("kris_action");
+String susie_Turn = battle_data.getRow(i).getString("susie_action");
+String ralsei_Turn = battle_data.getRow(i).getString("ralsei_action");
+String grazes = battle_data.getRow(i).getString("grazes");
 if (startX+130>600){
 startX = 10;
 startY += 70;
@@ -132,8 +88,21 @@ Heart2[i] = new Heart(startX,startY);
 he[i].display();
 Heart2[i].display();
 if (mouseX > startX - 10 && mouseX < startX + 40 && mouseY > startY && mouseY < startY + 60) {
-  fill(255, 255, 255);
-  rect(startX +10, 450, 260,200);}
+  
+  fill(255);
+  
+  rect(startX +10, 450, 260,200);
+  
+   fill(0);
+   text("Turn Number: " + turn_Num,startX+10,467);
+   fill(0);
+   text("Kris Action: " + kris_Turn ,startX+10,485);
+   text("Susie Action: " + susie_Turn, startX+10,503);
+   text("Ralsei Action: " + ralsei_Turn, startX+10,521);
+   text("Grazes: "+ grazes, startX+10,539);
+   text("Average HP :"+ healthVal, startX+10, 557);
+   
+}
 startX += vel;
 
 }
@@ -151,6 +120,7 @@ int startX = 10;
 int startY= 20;
 image(back_Button,Xbutton,Ybutton,100,100);
 
+
 for (int i = 0; i<battle_data.getRowCount(); i++){
 
 int vel = 140;
@@ -161,7 +131,14 @@ if (check == 1){
 continue;
 
 }
-float hp = battle_data.getRow(i).getFloat("avg_hp");
+int hp = battle_data.getRow(i).getInt("avg_hp");
+int turn_Num = battle_data.getRow(i).getInt("turn");
+String kris_Turn = battle_data.getRow(i).getString("kris_action");
+String susie_Turn = battle_data.getRow(i).getString("susie_action");
+String ralsei_Turn = battle_data.getRow(i).getString("ralsei_action");
+String grazes = battle_data.getRow(i).getString("grazes");
+int shots  = battle_data.getRow(i).getInt("shots");
+int count = 0;
 
 if (startX+130>600){
 startX = 10;
@@ -174,9 +151,28 @@ he[i].display();
 Heart2[i].display();
 
 if (mouseX > startX - 10 && mouseX < startX + 40 && mouseY > startY && mouseY < startY + 60) {
+  if(mousePressed){
+fill(233,0,0);
+balls =  new Ball(startX,startY);
+balls.display();
+balls.move();
+
+  }
   fill(255, 255, 255);
   rect(startX +10, 450, 260,200);
+ fill(0);
+   text("Turn Number: " + turn_Num,startX+10,467);
+   fill(0);
+   text("Kris Action: " + kris_Turn ,startX+10,485);
+   text("Susie Action: " + susie_Turn, startX+10,503);
+   text("Ralsei Action: " + ralsei_Turn, startX+10,521);
+   text("Grazes: "+ grazes, startX+10,539);
+   text("Shots: "+ shots, startX+10, 557);
+   text("Average HP :"+ hp, startX+10, 587);
+  
 }
+
+
 startX += vel;
 
 }
@@ -184,5 +180,4 @@ startX += vel;
 
 if(mousePressed && mouseX>Xbutton && mouseX<Xbutton+100 && mouseY>Ybutton && mouseY<Ybutton+100){
 PlayState = 0;
-  } 
- }
+  } }
