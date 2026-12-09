@@ -57,7 +57,7 @@ int Xbutton = -15;
         text("Ralsei Action: " + ralsei_Turn, startX + 10, 521);
         text("Grazes: " + grazes, startX + 10, 539);
         text("Average HP :" + healthVal, startX + 10, 557);
-        text("TP value:" + tp_Val,startX+10,5736);
+        text("TP value:" + tp_Val,startX+10,573);
       }
 
       startX += vel;

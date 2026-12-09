@@ -72,10 +72,11 @@ void playstate2(){
       }
 
       startX += vel;
-    }
+    
   }
-
   if (mousePressed && mouseX > Xbutton && mouseX < Xbutton + 100 && mouseY > Ybutton && mouseY < Ybutton + 100) {
     PlayState = 0;
   }
-}
+
+  
+  }
