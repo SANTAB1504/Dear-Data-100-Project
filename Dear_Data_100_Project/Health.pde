@@ -8,13 +8,13 @@ float HealthVal = 40;
     this.HealthVal = HealthVal;
 }
 void display() {
-for (int square =0; square<100; square += 1){
-if(square< HealthVal){
+for (int i =0; i<100; i++){
+if(i< HealthVal){
 fill(0,255,0);}
 else{
 fill(255,0,0);
     }
-rect(HPposX+square*1,HPposy,10,20);
+rect(HPposX+i*1,HPposy,10,20);
     }
   }
 }

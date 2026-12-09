@@ -1,5 +1,5 @@
 class Heart { 
-  //Heart Pos
+
   int Xpos = 0;
   int Ypos = -10;
  
@@ -23,17 +23,15 @@ class Heart {
   }
  void display(){
   for (int column = 0; column<10; column+=1){
-    for (int rows = 0; rows<10; rows = rows +1){
+    for (int rows = 0; rows<10; rows ++){
     if (PixelMap[rows][column] == 1){
      fill(heartColour);
       noStroke();}
      else{
        fill(0);
+       
          }
-    if(PixelMap[rows][column] ==2){
-    fill(255);
     
-    }
     noStroke();
     rect(Xpos+column*5,Ypos+rows*5,5,5);
     }

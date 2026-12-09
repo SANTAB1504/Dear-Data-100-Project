@@ -13,7 +13,7 @@ PImage Gerson;
 PImage Pink;
 PImage Flowery;
 color heartColour;
-int grazing;
+int grazing = 0;
 boolean isGraze;
 int PlayState = 0;
 boolean wasMousePressed = false; 

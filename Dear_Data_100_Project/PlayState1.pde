@@ -14,6 +14,7 @@ void PlayState1(){ if (PlayState == 1) {
 
       if (check != 1) {
         continue;
+        
       }
 
       int healthVal = battle_data.getRow(i).getInt("avg_hp");

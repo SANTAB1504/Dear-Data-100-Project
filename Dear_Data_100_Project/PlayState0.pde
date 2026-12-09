@@ -24,7 +24,7 @@ void PlayState0(){
      if (mousePressed && mouseX > XPosImgS+340 && mouseX < XPosImgS + 490 && mouseY > YposImgJ && mouseY < YposImgJ + 200) {
       PlayState = 4;
     }
-     if (mousePressed && mouseX > XPosImgJ && mouseX < XPosImgJ + 200 && mouseY > 300 && mouseY < 450) {
+     if (mousePressed && mouseX > XPosImgJ && mouseX < XPosImgJ + 200 && mouseY> 340 && mouseY < 540) {
       PlayState = 5;
     }
    
