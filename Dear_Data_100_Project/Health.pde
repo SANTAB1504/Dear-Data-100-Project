@@ -14,7 +14,7 @@ fill(0,255,0);}
 else{
 fill(255,0,0);
     }
-rect(HPposX+square*1,HPposy,1,20);
+rect(HPposX+square*1,HPposy,10,20);
     }
   }
 }

@@ -12,7 +12,7 @@ int vel  =2;
   y+=2;
   }
    void display(){
-   
+   fill(255,255,0);
    circle(x,y,10);
    }
 }
